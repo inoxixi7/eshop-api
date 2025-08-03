@@ -1,0 +1,21 @@
+{
+  "name": "nintendo-eshop-vercel-api",
+  "version": "1.0.0",
+  "description": "Nintendo Switch eShop API deployed on Vercel",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "nintendo-switch-eshop": "^8.0.1",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "@vercel/node": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

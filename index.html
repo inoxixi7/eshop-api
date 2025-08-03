@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nintendo Switch eShop API</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f7;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h1 { color: #1d1d1f; margin-bottom: 10px; }
+        h2 { color: #424245; margin-top: 40px; }
+        h3 { color: #86868b; }
+        .endpoint {
+            background: #f6f6f6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #007aff;
+        }
+        .method {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        .get { background: #28a745; }
+        .post { background: #007bff; }
+        code {
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 14px;
+        }
+        .example {
+            background: #e8f5e8;
+            border: 1px solid #c3e6c3;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .params {
+            margin: 10px 0;
+        }
+        .param {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+        .countries {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .country {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #d2d2d7;
+            color: #86868b;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007aff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Nintendo Switch eShop API</h1>
+        <p>基于 <a href="https://github.com/favna/nintendo-switch-eshop">nintendo-switch-eshop</a> 的 RESTful API 服务，部署在 Vercel 上。</p>
+        
+        <div style="margin: 20px 0;">
+            <a href="/api" class="btn">📋 API 文档 (JSON)</a>
+            <a href="https://github.com/favna/nintendo-switch-eshop" class="btn">📖 GitHub</a>
+        </div>
+
+        <h2>🚀 快速开始</h2>
+        <div class="example">
+            <p><strong>获取日本游戏：</strong></p>
+            <code>GET <span id="baseUrl">https://your-api.vercel.app</span>/api/games-japan?limit=10</code>
+        </div>
+
+        <h2>📋 API 端点</h2>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/games-japan</h3>
+            <p>获取日本商店游戏列表</p>
+            <div class="params">
+                <div class="param">• <code>limit</code> - 每页游戏数量 (默认: 50)</div>
+                <div class="param">• <code>offset</code> - 偏移量 (默认: 0)</div>
+                <div class="param">• <code>search</code> - 搜索关键词</div>
+            </div>
+            <div class="example">
+                <strong>示例：</strong> <code>/api/games-japan?limit=5&search=mario</code>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/games-america</h3>
+            <p>获取美国商店游戏列表</p>
+            <div class="params">
+                <div class="param">• <code>limit</code> - 每页游戏数量 (默认: 50)</div>
+                <div class="param">• <code>offset</code> - 偏移量 (默认: 0)</div>
+                <div class="param">• <code>search</code> - 搜索关键词</div>
+            </div>
+            <div class="example">
+                <strong>示例：</strong> <code>/api/games-america?limit=10&search=zelda</code>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/games-europe</h3>
+            <p>获取欧洲商店游戏列表</p>
+            <div class="params">
+                <div class="param">• <code>limit</code> - 每页游戏数量 (默认: 50)</div>
+                <div class="param">• <code>offset</code> - 偏移量 (默认: 0)</div>
+                <div class="param">• <code>search</code> - 搜索关键词</div>
+                <div class="param">• <code>locale</code> - 语言代码 (默认: en)</div>
+            </div>
+            <div class="example">
+                <strong>示例：</strong> <code>/api/games-europe?limit=10&locale=en</code>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/search</h3>
+            <p>搜索美国商店游戏（高级搜索）</p>
+            <div class="params">
+                <div class="param">• <code>q</code> - 搜索查询 (必需)</div>
+                <div class="param">• <code>hitsPerPage</code> - 每页结果数 (默认: 20)</div>
+                <div class="param">• <code>page</code> - 页码 (默认: 0)</div>
+            </div>
+            <div class="example">
+                <strong>示例：</strong> <code>/api/search?q=mario&hitsPerPage=10</code>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/prices</h3>
+            <p>获取游戏价格信息</p>
+            <div class="params">
+                <div class="param">• <code>country</code> - 国家代码 (默认: US)</div>
+                <div class="param">• <code>ids</code> - 游戏ID列表，逗号分隔</div>
+                <div class="param">• <code>nsuid</code> - 单个游戏NSUID</div>
+                <div class="param">• <code>nsuids</code> - 多个游戏NSUID，逗号分隔</div>
+            </div>
+            <div class="example">
+                <strong>示例：</strong> <code>/api/prices?country=JP&ids=70010000000141,70010000000185</code>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> /api/parse</h3>
+            <p>解析游戏代码和NSUID</p>
+            <div class="params">
+                <div class="param">• <code>game</code> - 游戏对象 (必需)</div>
+                <div class="param">• <code>region</code> - 地区 (AMERICAS, EUROPE, ASIA)</div>
+                <div class="param">• <code>parseType</code> - 解析类型 (gameCode, nsuid, all)</div>
+            </div>
+            <div class="example">
+                <strong>示例：</strong> <code>POST {"game": {...}, "region": "ASIA", "parseType": "all"}</code>
+            </div>
+        </div>
+
+        <h2>🌍 支持的国家/地区</h2>
+        <div class="countries">
+            <div class="country"><strong>亚洲：</strong><br>JP (日本), HK (香港), TW (台湾), KR (韩国)</div>
+            <div class="country"><strong>美洲：</strong><br>US (美国), CA (加拿大), MX (墨西哥), BR (巴西)</div>
+            <div class="country"><strong>欧洲：</strong><br>GB (英国), DE (德国), FR (法国), IT (意大利), ES (西班牙), NL (荷兰)</div>
+            <div class="country"><strong>大洋洲：</strong><br>AU (澳大利亚), NZ (新西兰)</div>
+        </div>
+
+        <h2>📝 响应格式</h2>
+        <div class="example">
+            <pre>{
+  "success": true,
+  "total": 10045,
+  "limit": 50,
+  "offset": 0,
+  "data": [
+    {
+      "id": "70010000091233",
+      "title": "Game Title",
+      "maker": "Developer",
+      "price": "2,640円(税込)",
+      "releaseDate": "2025.5.1",
+      ...
+    }
+  ]
+}</pre>
+        </div>
+
+        <h2>⚠️ 使用注意事项</h2>
+        <ul>
+            <li>请勿过于频繁调用 API，建议每次请求间隔至少 1 秒</li>
+            <li>API 已启用 CORS，支持跨域请求</li>
+            <li>大部分端点支持分页，使用 <code>limit</code> 和 <code>offset</code> 参数</li>
+            <li>搜索功能支持游戏标题和开发商名称</li>
+            <li>价格信息可能不是实时的，存在延迟</li>
+        </ul>
+
+        <h2>💻 在你的应用中使用</h2>
+        <div class="example">
+            <pre>// JavaScript 示例
+fetch('https://your-api.vercel.app/api/games-japan?limit=10')
+  .then(response => response.json())
+  .then(data => {
+    console.log('获取到', data.total, '款游戏');
+    data.data.forEach(game => {
+      console.log(game.title, '-', game.price);
+    });
+  });
+
+// React/React Native 示例
+const [games, setGames] = useState([]);
+
+useEffect(() => {
+  fetch('https://your-api.vercel.app/api/games-japan?limit=20')
+    .then(res => res.json())
+    .then(data => setGames(data.data));
+}, []);
+
+// Swift (iOS) 示例
+let url = URL(string: "https://your-api.vercel.app/api/games-japan?limit=10")!
+URLSession.shared.dataTask(with: url) { data, response, error in
+    // 处理响应
+}.resume()</pre>
+        </div>
+
+        <div class="footer">
+            <p>基于 <a href="https://github.com/favna/nintendo-switch-eshop">nintendo-switch-eshop</a> 构建</p>
+            <p>部署在 Vercel • 免费使用 • 开源项目</p>
+        </div>
+    </div>
+
+    <script>
+        // 动态设置当前域名
+        document.getElementById('baseUrl').textContent = window.location.origin;
+    </script>
+</body>
+</html>
